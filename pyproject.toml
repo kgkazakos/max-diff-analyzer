@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "max-diff-analyzer"
+version = "0.1.0"
+description = "LLM-assisted MaxDiff preference analysis — scoring, segmentation, and narrative output."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kostas Kazakos" }]
+requires-python = ">=3.10"
+keywords = [
+    "ux-research",
+    "maxdiff",
+    "preference-analysis",
+    "best-worst-scaling",
+    "synthetic-research",
+    "computational-product-research",
+    "cpr",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+    "streamlit>=1.30",
+    "pandas>=2.0",
+    "dspy-ai>=2.4",
+    "litellm>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+maxdiff = "max_diff_analyzer.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/kgkazakos/max-diff-analyzer"
+Repository = "https://github.com/kgkazakos/max-diff-analyzer"
+Issues = "https://github.com/kgkazakos/max-diff-analyzer/issues"
+
+[tool.setuptools.packages.find]
+include = ["max_diff_analyzer*"]
+exclude = ["tests*", "examples*"]
+
+[tool.setuptools.package-data]
+max_diff_analyzer = ["streamlit_app.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
