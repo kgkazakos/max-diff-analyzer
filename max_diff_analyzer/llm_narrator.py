@@ -12,7 +12,7 @@ DSPy, so the exact provider syntax is:
 
     openai/gpt-5.5
     anthropic/claude-opus-4-7
-    gemini/gemini-3.1-pro
+    gemini/gemini-4-argon
 
 Module-level imports are wrapped in a try/except so that the rule-based
 pipeline keeps working if DSPy / litellm are not installed in some
@@ -40,7 +40,7 @@ except Exception:  # pragma: no cover
 SUPPORTED_BACKENDS = (
     "anthropic/claude-opus-4-7",
     "openai/gpt-5.5",
-    "gemini/gemini-3.1-pro",
+    "gemini/gemini-4-argon",
 )
 DEFAULT_BACKEND = "anthropic/claude-opus-4-7"
 
@@ -225,7 +225,7 @@ def check_credentials(backend: str) -> str | None:
     expected = {
         "anthropic/claude-opus-4-7": "ANTHROPIC_API_KEY",
         "openai/gpt-5.5": "OPENAI_API_KEY",
-        "gemini/gemini-3.1-pro": "GOOGLE_API_KEY",
+        "gemini/gemini-4-argon": "GOOGLE_API_KEY",
     }
     env_var = expected.get(backend)
     if env_var and not os.environ.get(env_var):

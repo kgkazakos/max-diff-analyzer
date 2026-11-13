@@ -64,4 +64,4 @@ def test_cli_help_lists_backends() -> None:
     assert result.exit_code == 0
     assert "claude-opus-4-7" in result.output
     assert "gpt-5.5" in result.output
-    assert "gemini-3.1-pro" in result.output
+    assert "gemini-4-argon" in result.output
