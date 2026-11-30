@@ -21,7 +21,7 @@ def test_default_backend_is_anthropic() -> None:
 def test_supported_backends_set() -> None:
     assert "anthropic/claude-opus-4-7" in SUPPORTED_BACKENDS
     assert "openai/gpt-5.5" in SUPPORTED_BACKENDS
-    assert "gemini/gemini-3.1-pro" in SUPPORTED_BACKENDS
+    assert "gemini/gemini-4-neon" in SUPPORTED_BACKENDS
 
 
 @pytest.mark.parametrize(
@@ -29,7 +29,7 @@ def test_supported_backends_set() -> None:
     [
         ("anthropic/claude-opus-4-7", "ANTHROPIC_API_KEY"),
         ("openai/gpt-5.5", "OPENAI_API_KEY"),
-        ("gemini/gemini-3.1-pro", "GOOGLE_API_KEY"),
+        ("gemini/gemini-4-neon", "GOOGLE_API_KEY"),
     ],
 )
 def test_check_credentials_missing(backend: str, env_var: str) -> None:
@@ -44,7 +44,7 @@ def test_check_credentials_missing(backend: str, env_var: str) -> None:
     [
         ("anthropic/claude-opus-4-7", "ANTHROPIC_API_KEY"),
         ("openai/gpt-5.5", "OPENAI_API_KEY"),
-        ("gemini/gemini-3.1-pro", "GOOGLE_API_KEY"),
+        ("gemini/gemini-4-neon", "GOOGLE_API_KEY"),
     ],
 )
 def test_check_credentials_present(backend: str, env_var: str) -> None:

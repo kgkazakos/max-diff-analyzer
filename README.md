@@ -23,7 +23,7 @@ Part of the **[CPR Orbital Series](https://github.com/kgkazakos)** — 40 open-s
 - **Behavioural segmentation** — k-means clustering on respondent profiles, with auto-k selection (2–6) or manual override
 - **Data quality warnings** — flags small samples, sparse item coverage, light respondents, and item counts outside the practical MaxDiff range
 - **LLM enrichment (on by default)** — per-item interpretation, per-segment persona summary, and a top-level study narrative
-- **Three first-class LLM backends** — `anthropic/claude-opus-4-7`, `openai/gpt-5.5`, `gemini/gemini-3.1-pro`
+- **Three first-class LLM backends** — `anthropic/claude-opus-4-7`, `openai/gpt-5.5`, `gemini/gemini-4-neon`
 - **Streamlit UI** — drag-and-drop CSV uploads, interactive segment exploration, JSON/CSV export
 - **CLI + library** — use it from a terminal, a notebook, or a CI pipeline (`--json-output` for machine-readable results)
 - **Zero-API mode** — `--no-llm` runs the full analysis with no external calls
@@ -89,9 +89,9 @@ maxdiff analyse --items items.csv --tasks tasks.csv \
 maxdiff analyse --items items.csv --tasks tasks.csv \
   --llm-backend openai/gpt-5.5
 
-# Switch to Gemini 3.1 Pro
+# Switch to Gemini 4 Neon
 maxdiff analyse --items items.csv --tasks tasks.csv \
-  --llm-backend gemini/gemini-3.1-pro
+  --llm-backend gemini/gemini-4-neon
 
 # Force a specific number of segments
 maxdiff analyse --items items.csv --tasks tasks.csv --k 4
@@ -144,7 +144,7 @@ Set the appropriate environment variable for your chosen backend:
 | ----------------------------- | --------------------- |
 | `anthropic/claude-opus-4-7`   | `ANTHROPIC_API_KEY`   |
 | `openai/gpt-5.5`              | `OPENAI_API_KEY`      |
-| `gemini/gemini-3.1-pro`       | `GOOGLE_API_KEY`      |
+| `gemini/gemini-4-neon`       | `GOOGLE_API_KEY`      |
 
 If the env var is missing, the tool emits a warning at startup but still runs the rule-based analysis. Pass `--no-llm` to skip the LLM layer entirely.
 

@@ -104,7 +104,7 @@ with header_r:
     model_labels = {
         "anthropic/claude-opus-4-7": "Claude Opus 4.7",
         "openai/gpt-5.5": "GPT-5.5",
-        "gemini/gemini-3.1-pro": "Gemini 3.1 Pro",
+        "gemini/gemini-4-neon": "Gemini 4 Neon",
     }
     backend = st.pills(
         "LLM backend",
